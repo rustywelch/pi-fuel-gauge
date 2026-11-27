@@ -1,6 +1,6 @@
 # pi-fuel-gauge
 
-Four extensions for the [pi coding agent](https://pi.dev).
+Extensions for the [pi coding agent](https://pi.dev).
 
 ## Platform support
 
@@ -65,6 +65,46 @@ Screenshots use `screencapture`. Input and the tree come from a small Swift help
 compiled on first use into `~/.cache/pi-computer-use/cu` (needs Xcode command line tools). Grant the app that runs Pi
 Accessibility and Screen Recording in System Settings > Privacy & Security; the `permissions` action reports both.
 The tool description tells the model to stop at sign-in prompts and confirm before irreversible clicks.
+
+## ios-device
+
+The `ios_device` tool accesses **physical iPhones and iPads** through Xcode 27's
+CoreDevice commands. It runs only on macOS. Keep the device unlocked and trusted
+by the Mac; USB is the most reliable connection. Xcode's existing network
+connection can also be used. Pi never pairs, trusts, or unlocks a device itself.
+
+Start with `action: "list"`. The result identifies physical devices and
+simulators, connection state, trust state, transport and UDID. Every other
+action requires an explicit `device` UDID or exact unique name. Duplicate names,
+unknown device types and simulator targets are rejected rather than guessed.
+This matters when an iPad simulator and the physical iPad are both visible.
+
+| Action | Result |
+|---|---|
+| `status` | Connection/trust details and current lock state |
+| `screenshot` | Native device PNG returned to the model; the private temporary file is removed |
+| `show` | Opens the selected physical device in Device Hub |
+| `apps` | Developer-installed apps, optionally filtered with `search` |
+| `launch` | Opens an installed app by `bundle_id` |
+| `open_url` | Opens an HTTP(S), `rwllm`, or `myllm` link; does not report its contents |
+| `clipboard_write` | Copies ordinary `text` directly to the device clipboard using stdin; never reads the old clipboard |
+
+For touch and keyboard input, call `show`, then use `computer` with
+`app: "Device Hub"`. Inspect a **fresh desktop screenshot** before choosing
+coordinates: physical-device screenshot pixels do not map to the Mac window.
+Physical screens may not expose the app's accessibility tree to the Mac. Focus
+the field, enable Device Hub's **Capture Keyboard**, act, and inspect another
+screenshot. Fast keystrokes can drop characters; copy ordinary text with
+`clipboard_write`, then use `computer` to press `cmd+v`. Pasting through the Mac
+clipboard alone can paste stale device clipboard contents. Clipboard writes
+replace the device clipboard; they do not save or restore it.
+
+Let the user enter credentials and approve Trust, permission prompts, purchases
+and other consequential actions. Do not pass secrets through a Pi tool call.
+If a screen view must be closed to scan a QR code, do not automatically unpair
+the device. If trust has been removed, ask the user to restore it in Device Hub.
+These tools complement `ios_simulator`; they do not inject simulator events into
+a physical device or install a control agent.
 
 ## ios-simulator
 
