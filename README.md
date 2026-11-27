@@ -90,7 +90,10 @@ This matters when an iPad simulator and the physical iPad are both visible.
 | `clipboard_write` | Copies ordinary `text` directly to the device clipboard using stdin; never reads the old clipboard |
 
 For touch and keyboard input, call `show`, then use `computer` with
-`app: "Device Hub"`. Inspect a **fresh desktop screenshot** before choosing
+`app: "Device Hub"`. Check `computer` with `action: "permissions"` first:
+desktop input needs macOS Accessibility permission for the app hosting Pi, and
+desktop screenshots need Screen Recording. Native `ios_device` screenshots do
+not depend on those desktop permissions. Inspect a **fresh desktop screenshot** before choosing
 coordinates: physical-device screenshot pixels do not map to the Mac window.
 Physical screens may not expose the app's accessibility tree to the Mac. Focus
 the field, enable Device Hub's **Capture Keyboard**, act, and inspect another
