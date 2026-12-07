@@ -1,6 +1,6 @@
 # pi-fuel-gauge
 
-Four extensions for the [pi coding agent](https://pi.dev).
+Extensions for the [pi coding agent](https://pi.dev).
 
 ## Platform support
 
@@ -19,6 +19,26 @@ Pin a version with `@1.4.0`. Try it for one session without installing:
 ```bash
 pi -e npm:@rustywelch/pi-fuel-gauge
 ```
+
+## session-models
+
+At the start of an interactive session, choose the main agent's model and how
+subagents should choose their models. You can keep the configured role defaults,
+use the main model for every subagent, select one shared subagent model, or pick
+different models for individual roles. The picker lists models with configured
+authentication from Pi's model registry. Canceling keeps the current choices.
+
+Choices belong to the session and survive extension reloads. They do not change
+your global defaults, provider endpoints, credentials or tool approvals. Use
+`/session-models` to choose again after the current turn finishes. Headless jobs
+do not show the picker.
+
+Role choices apply to direct subagent calls and data-only parallel/chain tasks.
+A shared choice also supplies the model default for scripted workflows. Explicit
+launches inside custom workflow scripts must pass their own per-role models;
+the extension includes the selected role map in the agent's prompt to guide them.
+Existing subagent model-scope restrictions still apply. This extension uses
+Pi's session model setter and mutable tool-call hook, verified on Pi 1.6–1.8.
 
 ## context-awareness
 
